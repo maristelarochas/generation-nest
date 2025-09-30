@@ -1,5 +1,6 @@
 import { IsNotEmpty } from "class-validator";
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Categoria } from "src/categoria/entities/categoria.entity";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity({name: 'tb_produto'})
 export class Produto {
@@ -7,11 +8,11 @@ export class Produto {
     id: number;
 
     @IsNotEmpty()
-    @Column({ length: 100, nullable: false})
+    @Column({ length: 100, nullable: false })
     nome: string;
 
     @IsNotEmpty()
-    @Column({ length: 1000, nullable: false})
+    @Column({ length: 1000, nullable: false })
     descricao: string;
 
     @IsNotEmpty()
@@ -21,4 +22,9 @@ export class Produto {
     @IsNotEmpty()
     @Column()
     plataforma: string;
+
+    @ManyToOne(() => Categoria, (categoria) => categoria.produtos, {
+        onDelete: 'CASCADE'
+    })
+    categoria: Categoria;
 }
